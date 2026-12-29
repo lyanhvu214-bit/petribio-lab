@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f5f8ff">
+<title>PetriBio Lab — Cozy Evolution</title>
+<style>
+:root{--ink:#26334a;--muted:#78869d;--paper:#f7f8ff;--card:#fff;--line:#e7eaf5;--mint:#8be5ce;--pink:#f7b8d4;--lav:#c9baff;--gold:#f5d98b;--blue:#a9d8f5;--shadow:0 12px 34px #52638a13}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 12% 4%,#fff 0,#f5f7ff 42%,#eef5fb 100%);color:var(--ink);font-family:ui-rounded,"SF Pro Rounded",system-ui,-apple-system,"Segoe UI",sans-serif;min-height:100vh}button{font:inherit;cursor:pointer;border:0;border-radius:15px;padding:12px 16px;font-weight:750;transition:transform .18s,filter .18s}button:hover{filter:brightness(1.03);transform:translateY(-1px)}button:active{transform:scale(.97)}button:disabled{cursor:not-allowed;opacity:.55;transform:none}button:focus-visible{outline:3px solid #7b9de8;outline-offset:3px}
+.app{max-width:1160px;margin:auto;padding:20px 18px 42px}.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px}.brand{display:flex;align-items:center;gap:11px}.brand-logo{width:48px;height:48px;border-radius:17px;background:linear-gradient(135deg,#b8f1e0,#c9c0ff,#ffd4e6);display:grid;place-items:center;font-size:25px;box-shadow:0 8px 20px #9eb9d444}.brand h1{margin:0;font-size:clamp(19px,3vw,27px);letter-spacing:-.6px}.brand p{margin:3px 0 0;color:var(--muted);font-size:12px}.actions{display:flex;gap:8px;flex-wrap:wrap}.btn-soft{background:#fff;border:1px solid var(--line);color:#58647a}.layout{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(285px,.75fr);gap:16px}.card{background:#ffffffdc;border:1px solid var(--line);border-radius:24px;padding:18px;box-shadow:var(--shadow)}.petri-card{min-height:570px;display:flex;flex-direction:column}.head{display:flex;align-items:center;justify-content:space-between;gap:10px}.eyebrow{font-size:10px;letter-spacing:1.7px;text-transform:uppercase;color:#8b83bb;font-weight:900}.head h2{font-size:19px;margin:4px 0 0}.level-tag{border-radius:99px;background:#f0edff;color:#7968b2;padding:7px 11px;font-size:12px;font-weight:850;white-space:nowrap}.dish-area{flex:1;display:grid;place-items:center;padding:15px 0}.dish{width:min(100%,440px);aspect-ratio:1;border-radius:50%;position:relative;overflow:hidden;display:grid;place-items:center;background:radial-gradient(circle at 50% 40%,#f9ffff 0,#e8f9f7 45%,#dcebf4 72%,#d4dff0 100%);border:12px solid #fff;box-shadow:inset 0 0 0 2px #d9e8ef,inset 0 0 45px #a6cfd733,0 12px 34px #8ea8c52b,0 0 0 5px #dce6f5}.dish:before{content:"";position:absolute;inset:12px;border-radius:50%;border:1px solid #ffffffc9;box-shadow:inset 0 0 22px #fff9;pointer-events:none}.dish-glint{position:absolute;width:120px;height:30px;top:13%;left:18%;border-radius:50%;background:#fff9;filter:blur(13px);transform:rotate(-28deg)}.organism{position:relative;width:clamp(92px,22vw,155px);height:clamp(92px,22vw,155px);border-radius:48% 52% 50% 50%;display:grid;place-items:center;cursor:pointer;z-index:2;background:radial-gradient(circle at 33% 25%,#fff 0,#fff9 8%,var(--body) 32%,var(--body2) 100%);box-shadow:inset -13px -17px 22px #776b9a20,inset 9px 8px 17px #fff9,0 14px 30px var(--glow),0 0 24px var(--glow);animation:bob 3s ease-in-out infinite;transition:width .5s,height .5s,filter .3s;user-select:none;touch-action:manipulation}.organism:before{content:"";position:absolute;inset:8%;border-radius:inherit;border:2px solid #ffffff88;pointer-events:none}.organism:after{content:"";position:absolute;width:25%;height:12%;left:18%;top:15%;background:#fff9;filter:blur(7px);border-radius:50%;transform:rotate(-35deg)}.face{font-size:clamp(29px,7vw,48px);z-index:3;filter:drop-shadow(0 3px 2px #8c8caa22);pointer-events:none}.organism.star{clip-path:polygon(50% 0%,61% 31%,94% 20%,76% 49%,100% 73%,66% 72%,50% 100%,35% 72%,0 73%,24% 49%,6% 20%,39% 31%);border-radius:0}.organism.big{width:clamp(155px,35vw,235px);height:clamp(155px,35vw,235px)}.organism.giant{width:clamp(190px,42vw,285px);height:clamp(190px,42vw,285px)}@keyframes bob{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-10px) rotate(3deg)}}@keyframes spin{to{transform:rotate(360deg)}}@keyframes happy{0%,100%{transform:translateY(0) rotate(0)}25%{transform:translateY(-24px) rotate(-10deg)}50%{transform:translateY(-5px) rotate(10deg)}75%{transform:translateY(-17px) rotate(-5deg)}}@keyframes giggle{0%,100%{transform:rotate(0) scale(1)}25%{transform:rotate(-9deg) scale(1.04)}75%{transform:rotate(9deg) scale(1.04)}}@keyframes mad{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}.organism.happy{animation:happy .75s ease}.organism.giggle{animation:giggle .45s ease 2}.organism.mad{animation:mad .12s linear 8;filter:saturate(1.4)}.sparkle{position:absolute;z-index:1;color:#fff;font-size:19px;animation:twinkle 1.7s infinite}.sparkle:nth-child(2n){animation-delay:.7s}@keyframes twinkle{0%,100%{opacity:.15;transform:scale(.5)}50%{opacity:1;transform:scale(1.25)}}.bubble{position:absolute;bottom:-25px;width:12px;height:12px;border:2px solid #fff;background:#b9f4e99c;border-radius:50%;z-index:4;animation:rise 2.8s linear forwards;pointer-events:none}@keyframes rise{to{transform:translateY(-470px) translateX(var(--drift));opacity:0}}.dish-hint{text-align:center;color:#8390a5;font-size:12px;margin-top:-4px}.dish-hint strong{color:#6e7fa2}.under-dish{display:flex;justify-content:space-between;align-items:center;gap:10px;color:var(--muted);font-size:12px;margin-top:8px}.right{display:flex;flex-direction:column;gap:14px}.stat-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:13px}.stat{background:#f7f9ff;border:1px solid #edf0f8;border-radius:16px;padding:12px}.stat small{color:var(--muted);font-size:11px;display:block}.stat b{font-size:22px;display:block;margin-top:2px}.progress{height:9px;background:#e9edf7;border-radius:99px;overflow:hidden;margin-top:8px}.progress i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#8be5ce,#b7b5ff,#f7b8d4);transition:width .3s}.feed{width:100%;background:linear-gradient(110deg,#b8f0df,#c9e8fb);color:#31576a;margin-top:13px}.feed small{display:block;font-size:11px;font-weight:600;opacity:.72;margin-top:3px}.timer{font-size:12px;color:#7b83a2;margin-top:8px;text-align:center}.timer strong{color:#6e65a9}.hint{font-size:11px;color:#8b95a8;line-height:1.55;margin:9px 1px 0}.stage-list{display:grid;gap:8px;margin-top:10px}.stage{display:flex;align-items:center;gap:9px;font-size:12px;color:#9aa3b4}.stage .dot{width:12px;height:12px;border-radius:50%;background:#e5e9f2}.stage.active{font-weight:850;color:#59647e}.stage.active .dot{background:#9be8d5;box-shadow:0 0 0 4px #9be8d52d}.stage.done .dot{background:#c8baff}.collection{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px}.collect{background:#f5f6fb;border:1px solid #e7eaf4;color:#9aa2b2;border-radius:12px;padding:8px 10px;font-size:11px}.collect.unlocked{background:#fff8e8;border-color:#f2dfad;color:#816c3e}.tabs{display:flex;gap:8px;margin:17px 0 12px;flex-wrap:wrap}.tab{background:#fff;border:1px solid var(--line);color:#8b95a8}.tab.active{background:#e9f8f4;border-color:#bce9dd;color:#438a78}.quiz{display:none}.quiz.show{display:block}.quiz-top{display:flex;justify-content:space-between;align-items:center;gap:10px}.quiz-top h2{font-size:19px;margin:4px 0 0}.topic{background:#f2efff;color:#8371bb;border-radius:99px;padding:7px 11px;font-size:11px;font-weight:850}.question{font-size:16px;line-height:1.55;margin:17px 0}.answers{display:grid;grid-template-columns:1fr 1fr;gap:9px}.answer{background:#f7f8fd;border:1px solid #e8ebf4;text-align:left;color:#46536c;min-height:50px}.answer.correct{background:#e3f8ef;border-color:#8dddbb;color:#39785e}.answer.wrong{background:#fff0f4;border-color:#efb5c9;color:#a15d77}.answer:disabled{transform:none}.feedback{display:none;margin-top:12px;padding:13px;border-radius:14px;background:#f6f7fd;color:#66738b;font-size:13px;line-height:1.55}.feedback.show{display:block}.feedback.good{background:#e9faf2;color:#417c64}.feedback.bad{background:#fff2f5;color:#986278}.next{display:none;background:#eae5ff;color:#65549c;margin-top:11px}.next.show{display:inline-block}.quiz-meta{color:#98a1b1;font-size:11px}.toast{position:fixed;z-index:10;bottom:20px;left:50%;transform:translate(-50%,20px);opacity:0;pointer-events:none;background:#33445e;color:white;border-radius:99px;padding:11px 17px;font-size:13px;font-weight:800;box-shadow:0 8px 24px #34435a33;transition:.25s;white-space:nowrap;max-width:92vw;text-overflow:ellipsis;overflow:hidden}.toast.show{opacity:1;transform:translate(-50%,0)}footer{text-align:center;color:#9ba5b5;font-size:11px;margin-top:20px}.small-title{font-size:14px;margin:0}.section-gap{margin-top:14px}
+@media(max-width:780px){.layout{grid-template-columns:1fr}.petri-card{min-height:470px}.dish{width:min(88vw,390px)}.answers{grid-template-columns:1fr}.app{padding:14px 11px 30px}.card{padding:15px}.top{align-items:flex-start}.actions{justify-content:flex-end}.brand p{max-width:180px}.right{display:grid;grid-template-columns:1fr 1fr}.right .card:first-child{grid-column:1/-1}}
+@media(max-width:500px){.right{display:flex}.brand-logo{width:41px;height:41px}.actions button{padding:10px}.petri-card{min-height:430px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<div class="app">
+<header class="top">
+ <div class="brand"><div class="brand-logo">🧫</div><div><h1>PetriBio Lab <span style="color:#8a80c4">— Cozy Evolution</span></h1><p>Nuôi một mầm sống nhỏ, khám phá hành trình tiến hóa ✨</p></div></div>
+ <div class="actions"><button class="btn-soft" id="soundBtn">🔊 Âm thanh</button><button class="btn-soft" id="resetBtn">↻ Chơi lại</button></div>
+</header>
+<main>
+<div class="layout">
+<section class="card petri-card">
+ <div class="head"><div><div class="eyebrow">YOUR LITTLE LAB</div><h2>Đĩa Petri tí hon</h2></div><span class="level-tag" id="levelTag">LEVEL 1 / 100</span></div>
+ <div class="dish-area"><div class="dish" id="dish" aria-label="Chạm vào nấm men để tương tác"><div class="dish-glint"></div><div class="organism" id="organism" role="button" tabindex="0" aria-label="Chạm để chơi với nấm men"><span class="face" id="face">◡</span></div></div></div>
+ <div class="dish-hint">👆 Chạm vào bé nấm men để <strong>vuốt ve, chơi đùa</strong></div>
+ <div class="under-dish"><span id="speciesLabel">🍃 Nấm men non · Mint</span><span id="moodLabel">💚 Đang vui</span></div>
+</section>
+<aside class="right">
+ <section class="card">
+  <div class="eyebrow">GROWTH STATUS</div><h2 class="small-title" style="margin-top:5px">Hành trình sinh trưởng</h2>
+  <div class="stat-grid">
+   <div class="stat"><small>🌱 Cấp độ</small><b id="level">1</b></div>
+   <div class="stat"><small>🫧 Cá thể hiện có</small><b id="population">1</b></div>
+   <div class="stat"><small>🎯 Tiến độ cấp</small><b id="progressText">0 / 5</b><div class="progress"><i id="progressBar"></i></div></div>
+   <div class="stat"><small>🧠 Câu đúng</small><b id="correctCount">0</b></div>
+  </div>
+  <button class="feed" id="feedBtn">💧 Nhỏ dinh dưỡng glucose<small id="feedSub">Bổ sung dưỡng chất cho bé nấm men</small></button>
+  <div class="timer" id="timer">Lần tưới tiếp theo: <strong>Sẵn sàng</strong></div>
+  <p class="hint">Thời gian chờ tăng đều 30 giây sau mỗi lần tưới. Tưới giúp tăng trưởng; trả lời câu hỏi là cách nhận thêm cá thể mà không cần chờ.</p>
+ </section>
+ <section class="card">
+  <div class="eyebrow">EVOLUTION JOURNEY</div><h3 class="small-title" style="margin-top:5px">Các cột mốc</h3>
+  <div class="stage-list" id="stageList"></div>
+ </section>
+ <section class="card">
+  <div class="eyebrow">SHAPE COLLECTION</div><h3 class="small-title" style="margin-top:5px">Bộ sưu tập hình thái</h3>
+  <div class="collection" id="collection"></div>
+  <p class="hint">Đạt cấp mới để mở khóa màu sắc và hình dáng độc đáo.</p>
+ </section>
+</aside>
+</div>
+<div class="tabs"><button class="tab active" id="labTab">🧫 Phòng nuôi cấy</button><button class="tab" id="quizTab">🧠 Thử thách Sinh học</button></div>
+<section class="card quiz" id="quizPanel">
+ <div class="quiz-top"><div><div class="eyebrow">BIOLOGY MINI GAME</div><h2>Giải cứu năng lượng!</h2></div><span class="topic" id="topic">Tế bào</span></div>
+ <p class="question" id="question"></p><div class="answers" id="answers"></div>
+ <div class="feedback" id="feedback" aria-live="polite"></div><button class="next" id="nextBtn">Câu tiếp theo →</button>
+ <p class="quiz-meta" id="quizMeta">Trả lời đúng 5 câu để nhận 1 cá thể / đơn vị sinh trưởng. Không trừ mạng.</p>
+</section>
+</main>
+<footer>PetriBio Lab · Một góc nhỏ để học Sinh học và thư giãn. Tiến độ lưu trên trình duyệt này.</footer>
+</div>
+<div class="toast" id="toast"></div>
+<script>
+(()=>{
+"use strict";
+const KEY="petribio-cozy-evolution-v2";
+const $=id=>document.getElementById(id);
+const colors=[
+ {name:"Mint",a:"#a8efd9",b:"#76cdb8",glow:"#a8efd9"},
+ {name:"Peach",a:"#ffd0c0",b:"#f5a8a0",glow:"#ffc3b2"},
+ {name:"Lavender",a:"#dfd1ff",b:"#b8a4f0",glow:"#d3c2ff"},
+ {name:"Rose",a:"#ffc9df",b:"#e99aba",glow:"#ffb8d5"},
+ {name:"Sky",a:"#c6eaff",b:"#91c8eb",glow:"#b4e1ff"},
+ {name:"Butter",a:"#fff0b7",b:"#eacb79",glow:"#ffe69a"},
+ {name:"Jade",a:"#b9efc7",b:"#7bc79b",glow:"#a9e9bb"},
+ {name:"Lilac",a:"#e7caff",b:"#c59ce8",glow:"#dfbaff"}
+];
+const shapes=["round","flower","star","cloud","heart","crystal","round","star"];
+const shapeNames=["Tròn mềm","Hoa nở","Ngôi sao","Mây bông","Trái tim","Pha lê","Ngọc tròn","Sao phát sáng"];
+const milestones=[1,2,3,4,5,6,7,8,9,10,20,30,40,50,60,70,80,90,100];
+let state={level:1,pop:1,progress:0,correct:0,correctStreak:0,totalFeed:0,lastFeed:0,nextWait:30000,seen:[],mood:"happy"};
+let sound=true,audio=null,current=null,answered=false,taps=0,tapTimer=null,moodTimer=null;
+const questions=[
+["Tế bào","Bào quan nào là nơi chủ yếu diễn ra hô hấp tế bào ở sinh vật nhân thực?",["Ribosome","Ti thể","Bộ máy Golgi","Lục lạp"],1,"Ti thể là bào quan chủ yếu thực hiện hô hấp tế bào, tạo ATP cung cấp năng lượng."],
+["Tế bào","Ribosome có chức năng chính nào?",["Tổng hợp lipid","Quang hợp","Tổng hợp protein","Lưu trữ DNA"],2,"Ribosome là nơi diễn ra dịch mã, tổng hợp chuỗi polypeptide."],
+["Tế bào","Màng sinh chất có cấu trúc cơ bản nào?",["Lớp kép phospholipid và protein","Chỉ cellulose","Chỉ protein","DNA và RNA"],0,"Màng sinh chất có lớp kép phospholipid, xen kẽ và gắn với các protein."],
+["Di truyền","Đơn phân cấu tạo nên DNA là gì?",["Amino acid","Nucleotide","Glucose","Glycerol"],1,"DNA là đại phân tử gồm các nucleotide."],
+["Di truyền","Trong DNA, adenine (A) liên kết bổ sung với base nào?",["Guanine","Cytosine","Thymine","Uracil"],2,"Theo nguyên tắc bổ sung của DNA: A liên kết với T, G liên kết với C."],
+["Di truyền","Quá trình tổng hợp RNA dựa trên mạch khuôn DNA gọi là gì?",["Nhân đôi","Phiên mã","Dịch mã","Đột biến"],1,"Phiên mã sử dụng một mạch DNA làm khuôn để tổng hợp RNA."],
+["Vi sinh vật","Hình thức sinh sản phổ biến của nhiều vi khuẩn là gì?",["Phân đôi","Thụ tinh","Tạo hạt phấn","Ghép cành"],0,"Nhiều vi khuẩn sinh sản vô tính bằng phân đôi, tạo hai tế bào con."],
+["Vi sinh vật","Nấm men thuộc nhóm sinh vật nào?",["Vi khuẩn nhân sơ","Nấm nhân thực","Virus","Thực vật bậc cao"],1,"Nấm men là nấm đơn bào thuộc sinh vật nhân thực."],
+["Vi sinh vật","Enzyme có vai trò gì trong phản ứng sinh hóa?",["Tăng năng lượng hoạt hóa","Làm chất xúc tác sinh học","Bị tiêu hao hoàn toàn","Biến thành sản phẩm"],1,"Enzyme là chất xúc tác sinh học, làm giảm năng lượng hoạt hóa."],
+["Tiến hóa","Nguồn nguyên liệu sơ cấp của tiến hóa là gì?",["Đột biến","Chọn lọc tự nhiên","Di nhập gene","Giao phối không ngẫu nhiên"],0,"Đột biến tạo allele mới, cung cấp nguồn biến dị di truyền sơ cấp."],
+["Tiến hóa","Chọn lọc tự nhiên tác động trực tiếp lên cấp độ nào?",["Allele","Kiểu hình","DNA trần","Quần xã"],1,"Chọn lọc tự nhiên tác động trực tiếp lên kiểu hình, qua đó làm biến đổi tần số allele."],
+["Tiến hóa","Hóa thạch cung cấp tư liệu gì?",["Lịch sử phát triển của sinh giới","Mọi loài đều bất biến","Sinh vật không có họ hàng","Chỉ sinh vật hiện đại"],0,"Hóa thạch lưu giữ dấu tích sinh vật trong các thời đại địa chất."]
+];
+function save(){try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){}}
+function load(){try{let x=JSON.parse(localStorage.getItem(KEY)||"null");if(x&&Number.isFinite(x.level)){state={...state,...x};state.level=Math.max(1,Math.min(100,state.level));state.pop=Math.max(1,state.pop);state.progress=Math.max(0,state.progress)}}catch(e){}}
+function popSound(freq=520,d=.1){if(!sound)return;try{audio=audio||new(window.AudioContext||window.webkitAudioContext)();if(audio.state==="suspended")audio.resume();let o=audio.createOscillator(),g=audio.createGain();o.type="sine";o.frequency.setValueAtTime(freq,audio.currentTime);o.frequency.exponentialRampToValueAtTime(freq*.65,audio.currentTime+d);g.gain.setValueAtTime(.0001,audio.currentTime);g.gain.exponentialRampToValueAtTime(.09,audio.currentTime+.012);g.gain.exponentialRampToValueAtTime(.0001,audio.currentTime+d);o.connect(g);g.connect(audio.destination);o.start();o.stop(audio.currentTime+d+.02)}catch(e){}}
+function toast(s){let t=$("toast");t.textContent=s;t.classList.add("show");clearTimeout(toast.tm);toast.tm=setTimeout(()=>t.classList.remove("show"),2200)}
+function needed(){return 5+(state.level-1)*10}
+function isGiant(){return state.level>=10}
+function unlockedIndex(){return Math.min(7,Math.floor((state.level-1)/2))}
+function setMood(m,face,ms=1600){let o=$("organism");o.classList.remove("happy","giggle","mad");void o.offsetWidth;o.classList.add(m==="mad"?"mad":m==="giggle"?"giggle":"happy");$("face").textContent=face;$("moodLabel").textContent=m==="mad"?"😤 Hơi dỗi rồi":m==="giggle"?"😂 Cười khúc khích":"💚 Đang vui";clearTimeout(moodTimer);moodTimer=setTimeout(()=>{$("organism").classList.remove("happy","giggle","mad");$("face").textContent="◡";$("moodLabel").textContent="💚 Đang vui"},ms)}
+function confetti(){let dish=$("dish");for(let i=0;i<20;i++){let b=document.createElement("i");b.className="bubble";b.style.left=(10+Math.random()*80)+"%";b.style.animationDelay=(Math.random()*.65)+"s";b.style.setProperty("--drift",(Math.random()*100-50)+"px");dish.append(b);setTimeout(()=>b.remove(),3600)}}
+function updateShape(){let o=$("organism"),c=colors[unlockedIndex()],shape=shapes[unlockedIndex()];o.style.setProperty("--body",c.a);o.style.setProperty("--body2",c.b);o.style.setProperty("--glow",c.glow);o.classList.toggle("star",shape==="star");o.classList.toggle("big",state.level>=10&&state.level<100);o.classList.toggle("giant",state.level>=100);$("speciesLabel").textContent=(state.level>=100?"🌟 Nấm men huyền thoại":state.level>=10?"🧬 Nấm men hợp nhất":"🍃 Nấm men non")+" · "+c.name;if(state.level>=100)$("face").textContent="✧";else if(state.level>=10)$("face").textContent="◡"}
+function render(){
+ $("level").textContent=state.level;$("population").textContent=isGiant()?"1 (hợp nhất)":state.pop;$("correctCount").textContent=state.correct;$("levelTag").textContent="LEVEL "+state.level+" / 100";
+ let need=needed(),shown=isGiant()?state.progress:state.pop-1;$("progressText").textContent=Math.min(shown,need)+" / "+need;$("progressBar").style.width=Math.min(100,shown/need*100)+"%";
+ $("feedSub").textContent="Lần tưới thứ "+(state.totalFeed+1)+" · Chờ "+Math.round(state.nextWait/1000)+" giây sau lần tưới";
+ let stages=[["1–9","Quần thể phân chia"],["10–49","Một cá thể lớn"],["50–99","Hình thái đặc biệt"],["100","Huyền thoại phát quang"]];
+ $("stageList").innerHTML=stages.map((s,i)=>`<div class="stage ${([1,10,50,100][i]<=state.level?"done":"")} ${([1,10,50,100][i]<=state.level&&([10,50,100,101][i]>state.level)?"active":"")}"><i class="dot"></i><span>Level ${s[0]} · ${s[1]}</span></div>`).join("");
+ $("collection").innerHTML=shapeNames.map((n,i)=>`<span class="collect ${state.level>=i*2+1?"unlocked":""}">${state.level>=i*2+1?"✦":"🔒"} ${n}</span>`).join("");
+ updateShape();save();updateFeedButton();
+}
+function updateFeedButton(){let now=Date.now(),remaining=Math.max(0,state.lastFeed+state.nextWait-now);$("feedBtn").disabled=remaining>0;$("timer").innerHTML=remaining>0?"Lần tưới tiếp theo: <strong>"+fmt(remaining)+"</strong>":"Lần tưới tiếp theo: <strong>Sẵn sàng!</strong>"}
+function fmt(ms){let s=Math.ceil(ms/1000),m=Math.floor(s/60);s%=60;return m?m+" phút "+String(s).padStart(2,"0")+" giây":s+" giây"}
+function gainUnit(source){if(isGiant()){state.progress++;if(state.progress>=needed()){state.progress=0;state.level=Math.min(100,state.level+1);toast("✨ Nấm men lớn vừa lên LEVEL "+state.level+"!");confetti();popSound(850,.22)}else toast(source==="quiz"?"🫧 Đã nhận 1 đơn vị sinh trưởng!":"🌱 Nấm men hấp thụ dưỡng chất!")}else{state.pop++;if(state.pop-1>=needed()){state.level=Math.min(100,state.level+1);if(state.level>=10){state.pop=1;state.progress=0;toast("💫 Các cá thể hợp nhất thành một nấm men lớn!")}else{state.pop=1;toast("🌸 Quần thể đạt cấp mới: LEVEL "+state.level+"!")}confetti();popSound(850,.22)}else toast(source==="quiz"?"🎉 Nhận thêm 1 cá thể!":"🫧 Một cá thể mới đã xuất hiện!")}}
+function feed(){if(Date.now()<state.lastFeed+state.nextWait)return;state.lastFeed=Date.now();state.totalFeed++;gainUnit("feed");state.nextWait+=30000;render();updateFeedButton();popSound(510,.12)}
+function tapOrganism(){taps++;clearTimeout(tapTimer);if(taps>=20){taps=0;setMood("mad","ಠ_ಠ",2300);toast("😤 Bé nấm men dỗi rồi! Cho bé nghỉ chút nha.");popSound(180,.16)}else if(taps>=5){setMood("giggle","≧◡≦",1800);popSound(680,.08)}else{setMood("happy","♡‿♡",1500);popSound(620,.08)}tapTimer=setTimeout(()=>taps=0,3500)}
+$("organism").addEventListener("click",tapOrganism);$("organism").addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();tapOrganism()}});
+function showTab(q){let on=q==="quiz";$("quizPanel").classList.toggle("show",on);$("labTab").classList.toggle("active",!on);$("quizTab").classList.toggle("active",on);if(on&&!current)newQuestion()}
+function newQuestion(){answered=false;let available=questions.map((q,i)=>({q,i})).filter(x=>!state.seen.includes(x.i));if(!available.length){state.seen=[];available=questions.map((q,i)=>({q,i}))}let pick=available[Math.floor(Math.random()*available.length)];current=pick.q;state.seen.push(pick.i);$("topic").textContent=current[0];$("question").textContent=current[1];$("answers").innerHTML="";$("feedback").className="feedback";$("nextBtn").classList.remove("show");current[2].forEach((a,i)=>{let b=document.createElement("button");b.className="answer";b.textContent=String.fromCharCode(65+i)+". "+a;b.addEventListener("click",()=>answer(i));$("answers").append(b)});$("quizMeta").textContent="Đúng 5 câu nhận 1 cá thể / đơn vị sinh trưởng. Đã đúng: "+state.correct+" câu."}
+function answer(i){if(answered)return;answered=true;let ok=i===current[3];[...$("answers").children].forEach((b,j)=>{b.disabled=true;if(j===current[3])b.classList.add("correct");if(j===i&&!ok)b.classList.add("wrong")});let f=$("feedback");f.className="feedback show "+(ok?"good":"bad");if(ok){state.correct++;state.correctStreak++;if(state.correctStreak>=5){state.correctStreak=0;gainUnit("quiz");confetti();toast("🌟 5 câu đúng! Thưởng 1 đơn vị sinh trưởng.");}else{toast("✨ Chính xác! Còn "+(5-state.correctStreak)+" câu đúng để nhận thưởng.");confetti()}setMood("happy","✧‿✧");popSound(780,.17);render()}else{state.correctStreak=0;f.textContent="🌷 Chưa đúng cũng không sao! "+current[4];popSound(300,.1)}if(ok)f.textContent="🎉 Chính xác! "+current[4]+(state.correctStreak===0?" Bạn vừa nhận thưởng sinh trưởng!":"");else f.textContent="🌷 Chưa đúng cũng không sao! "+current[4];$("nextBtn").classList.add("show");$("quizMeta").textContent="Tổng số câu đúng: "+state.correct+" · Chuỗi đúng hiện tại: "+state.correctStreak+"/5";save()}
+$("feedBtn").addEventListener("click",feed);$("labTab").addEventListener("click",()=>showTab("lab"));$("quizTab").addEventListener("click",()=>showTab("quiz"));$("nextBtn").addEventListener("click",newQuestion);
+$("soundBtn").addEventListener("click",()=>{sound=!sound;$("soundBtn").textContent=sound?"🔊 Âm thanh":"🔇 Đã tắt tiếng";if(sound)popSound()});
+$("resetBtn").addEventListener("click",()=>{if(confirm("Xóa tiến độ và bắt đầu lại từ Level 1?")){state={level:1,pop:1,progress:0,correct:0,correctStreak:0,totalFeed:0,lastFeed:0,nextWait:30000,seen:[],mood:"happy"};save();render();toast("🧫 Đĩa Petri mới đã sẵn sàng!")}});
+load();render();newQuestion();setInterval(updateFeedButton,250);
+})();
+</script>
+</body>
+</html>
