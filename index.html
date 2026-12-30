@@ -841,6 +841,79 @@ body.runner-fullscreen-active{overflow:hidden!important;overscroll-behavior:none
  .runner-game.is-fullscreen .runner-stage{height:100%!important;max-height:none!important;aspect-ratio:9/16!important;width:auto!important;justify-self:center}
 }
 
+
+/* Adaptive full-viewport runner: portrait phones and landscape desktops. */
+.runner-game.is-fullscreen{
+ position:fixed!important;inset:0!important;z-index:5000!important;
+ width:100vw!important;height:100vh!important;height:100dvh!important;max-width:none!important;max-height:none!important;
+ margin:0!important;padding:0!important;border:0!important;border-radius:0!important;
+ display:block!important;overflow:hidden!important;box-sizing:border-box!important;
+ background:linear-gradient(145deg,#eaf8f3,#eef1ff 58%,#fff3f5)!important;box-shadow:none!important;
+}
+.runner-game.is-fullscreen .runner-stage{
+ position:fixed!important;inset:0!important;z-index:0!important;width:100vw!important;height:100vh!important;height:100dvh!important;
+ max-width:none!important;max-height:none!important;min-width:0!important;min-height:0!important;aspect-ratio:auto!important;
+ margin:0!important;padding:0!important;border:0!important;border-radius:0!important;overflow:visible!important;background:transparent!important;touch-action:none!important;
+}
+.runner-game.is-fullscreen #adventureCanvas{
+ position:fixed!important;inset:0!important;width:100vw!important;height:100vh!important;height:100dvh!important;display:block!important;
+ max-width:none!important;max-height:none!important;min-width:0!important;min-height:0!important;aspect-ratio:auto!important;
+ margin:0!important;padding:0!important;border:0!important;object-fit:fill!important;touch-action:none!important;z-index:0!important;
+}
+.runner-game.is-fullscreen .runner-hud{
+ position:fixed!important;top:calc(env(safe-area-inset-top,0px) + 10px)!important;left:0!important;right:0!important;z-index:5!important;
+ display:flex!important;justify-content:center!important;align-items:center!important;gap:8px!important;flex-wrap:nowrap!important;
+ width:100%!important;margin:0!important;padding:0 12px!important;box-sizing:border-box!important;
+}
+.runner-game.is-fullscreen .runner-hud span{min-width:0!important;flex:1 1 0!important;text-align:center!important;padding:8px 10px!important;font-size:clamp(10px,1.1vw,14px)!important;white-space:nowrap!important}
+.runner-game.is-fullscreen .runner-screen-btn{flex:0 0 auto!important;min-width:64px!important;max-width:92px!important;padding:8px 9px!important;font-size:clamp(9px,1vw,12px)!important;white-space:nowrap!important}
+.runner-game.is-fullscreen .runner-quiz-notice{
+ position:fixed!important;top:calc(env(safe-area-inset-top,0px) + 66px)!important;left:50%!important;right:auto!important;transform:translateX(-50%)!important;
+ z-index:6!important;width:min(620px,calc(100vw - 28px))!important;margin:0!important;box-sizing:border-box!important;
+}
+.runner-game.is-fullscreen .runner-intro{position:fixed!important;top:112px!important;left:50%!important;transform:translateX(-50%)!important;z-index:2!important;max-width:min(560px,88vw)!important}
+.runner-game.is-fullscreen .runner-control-row{
+ position:fixed!important;left:50%!important;bottom:calc(env(safe-area-inset-bottom,0px) + 12px)!important;transform:translateX(-50%)!important;
+ z-index:7!important;display:grid!important;grid-template-columns:repeat(2,minmax(112px,180px))!important;gap:10px!important;
+ width:min(390px,calc(100vw - 28px))!important;margin:0!important;padding:0!important;box-sizing:border-box!important;
+}
+.runner-game.is-fullscreen .runner-control-row button{min-width:0!important;min-height:clamp(50px,8vh,68px)!important;font-size:clamp(17px,2vw,22px)!important;touch-action:none!important}
+.runner-game.is-fullscreen .runner-arrows{display:none!important}
+.runner-game.is-fullscreen .runner-help{
+ position:fixed!important;left:50%!important;bottom:calc(env(safe-area-inset-bottom,0px) + 88px)!important;transform:translateX(-50%)!important;
+ z-index:7!important;width:min(620px,92vw)!important;margin:0!important;text-align:center!important;font-size:clamp(9px,1vw,12px)!important;
+}
+.runner-game.is-fullscreen .runner-quiz{position:fixed!important;inset:0!important;z-index:12!important;padding:14px!important;box-sizing:border-box!important}
+.runner-game.is-fullscreen .runner-quiz-card{width:min(560px,calc(100vw - 28px))!important;max-width:none!important;max-height:min(82dvh,760px)!important;padding:clamp(14px,2vw,22px)!important;box-sizing:border-box!important}
+.runner-game.is-fullscreen .runner-quiz-answers{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+.runner-game.is-fullscreen .runner-toast{position:fixed!important;left:50%!important;bottom:calc(env(safe-area-inset-bottom,0px) + 94px)!important;transform:translate(-50%,12px)!important;z-index:9!important}
+.runner-game.is-fullscreen .runner-toast.show{transform:translate(-50%,0)!important}
+@media(max-width:600px){
+ .runner-game.is-fullscreen .runner-hud{top:calc(env(safe-area-inset-top,0px) + 8px)!important;gap:4px!important;padding:0 7px!important}
+ .runner-game.is-fullscreen .runner-hud span{padding:6px 3px!important;font-size:clamp(8px,2.6vw,11px)!important}
+ .runner-game.is-fullscreen .runner-screen-btn{min-width:50px!important;max-width:60px!important;padding:6px 3px!important;font-size:8px!important;white-space:normal!important;line-height:1.1!important}
+ .runner-game.is-fullscreen .runner-quiz-notice{top:calc(env(safe-area-inset-top,0px) + 54px)!important;width:calc(100vw - 16px)!important;min-height:40px!important;padding:6px 8px!important;gap:6px!important}
+ .runner-game.is-fullscreen .runner-quiz-notice-copy strong{font-size:8px!important}
+ .runner-game.is-fullscreen .runner-quiz-notice-copy span{font-size:9px!important;line-height:1.2!important}
+ .runner-game.is-fullscreen .runner-quiz-countdown{min-width:27px!important;height:27px!important;font-size:10px!important}
+ .runner-game.is-fullscreen .runner-intro{top:102px!important;padding:6px 9px!important}
+ .runner-game.is-fullscreen .runner-intro strong{font-size:10px!important}
+ .runner-game.is-fullscreen .runner-intro span{font-size:8px!important}
+ .runner-game.is-fullscreen .runner-control-row{bottom:calc(env(safe-area-inset-bottom,0px) + 10px)!important;width:calc(100vw - 24px)!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important}
+ .runner-game.is-fullscreen .runner-control-row button{min-height:clamp(48px,7.5vh,62px)!important;border-radius:14px!important}
+ .runner-game.is-fullscreen .runner-help{bottom:calc(env(safe-area-inset-bottom,0px) + 79px)!important;width:calc(100vw - 24px)!important;font-size:8px!important;line-height:1.25!important}
+ .runner-game.is-fullscreen .runner-quiz-answers{grid-template-columns:1fr!important}
+ .runner-game.is-fullscreen .runner-quiz-card{max-height:78dvh!important}
+}
+@media(max-height:460px) and (orientation:landscape){
+ .runner-game.is-fullscreen .runner-hud{top:calc(env(safe-area-inset-top,0px) + 5px)!important}
+ .runner-game.is-fullscreen .runner-quiz-notice{top:48px!important;width:min(560px,72vw)!important}
+ .runner-game.is-fullscreen .runner-intro{top:76px!important}
+ .runner-game.is-fullscreen .runner-control-row{right:14px!important;left:auto!important;transform:none!important;bottom:10px!important;width:min(260px,30vw)!important;grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ .runner-game.is-fullscreen .runner-control-row button{min-height:42px!important}
+ .runner-game.is-fullscreen .runner-help{left:12px!important;bottom:18px!important;transform:none!important;width:min(50vw,520px)!important;text-align:left!important}
+}
+
 </style>
 </head>
 <body>
@@ -1073,7 +1146,7 @@ body.runner-fullscreen-active{overflow:hidden!important;overscroll-behavior:none
       <b class="runner-quiz-countdown" id="runnerQuizCountdown">5s</b>
      </div>
      <div class="runner-stage">
-      <canvas id="adventureCanvas" width="960" height="520" aria-label="Trò chơi chạy né chướng ngại vật trong thế giới vi mô"></canvas>
+      <canvas id="adventureCanvas" tabindex="0" aria-label="Trò chơi chạy né chướng ngại vật trong thế giới vi mô"></canvas>
       <div class="runner-intro" id="runnerIntro"><strong>🏃 Cùng nấm men chạy nào!</strong><span>Đổi làn · Nhảy · Trượt · Né vi khuẩn · Nhặt năng lượng</span></div>
       <div class="runner-quiz" id="runnerQuiz" hidden><div class="runner-quiz-card"><div class="runner-quiz-tag">🧠 CỔNG KIẾN THỨC</div><strong id="runnerQuizQuestion">Câu hỏi Sinh học</strong><div id="runnerQuizAnswers" class="runner-quiz-answers"></div><small>Trả lời đúng để nhận năng lượng và sức mạnh.</small></div></div>
       <div class="runner-toast" id="runnerToast" aria-live="polite"></div>
@@ -3837,16 +3910,37 @@ function runnerToast(text){
  const el=$('runnerToast');if(!el)return;
  el.textContent=text;el.classList.add('show');clearTimeout(runnerToastTimer);runnerToastTimer=setTimeout(()=>el.classList.remove('show'),1450);
 }
-function runnerLaneX(lane,y){
- const t=Math.max(0,Math.min(1,(y-90)/385)),left=390-286*t,right=570+286*t;
- return left+(right-left)*(lane+.5)/3;
+let runnerViewport={width:window.innerWidth||960,height:window.innerHeight||520,dpr:window.devicePixelRatio||1,horizonY:0,roadWidth:0,unit:1};
+function runnerResizeCanvas(){
+ const canvas=$('adventureCanvas');if(!canvas)return;
+ const dpr=window.devicePixelRatio||1;
+ const width=window.innerWidth||960,height=window.innerHeight||520;
+ canvas.width=width*dpr;
+ canvas.height=height*dpr;
+ const ctx=canvas.getContext('2d');if(!ctx)return;
+ ctx.setTransform(dpr,0,0,dpr,0,0);
+ const ratio=width/Math.max(1,height);
+ const horizonRatio=Math.max(.25,Math.min(.35,.27+(ratio-.58)*.055));
+ const roadWidth=Math.min(width*.9,height*.8);
+ runnerViewport={width,height,dpr,horizonY:height*horizonRatio,roadWidth,unit:Math.max(.55,Math.min(1.45,Math.min(width,height)/520))};
+ runnerDraw();
 }
-function runnerPolygon(ctx,pts,fill,stroke){ctx.beginPath();ctx.moveTo(pts[0][0],pts[0][1]);for(let i=1;i<pts.length;i++)ctx.lineTo(pts[i][0],pts[i][1]);ctx.closePath();ctx.fillStyle=fill;ctx.fill();if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=3;ctx.stroke();}}
+function runnerLaneX(lane,y){
+ const v=runnerViewport,W=v.width,H=v.height,top=v.horizonY,road=v.roadWidth,cx=W/2;
+ const t=Math.max(0,Math.min(1,(y-top)/Math.max(1,H-top)));
+ const topWidth=road*.27,bottomWidth=road*.88;
+ const half=(topWidth+(bottomWidth-topWidth)*t)/2;
+ return cx-half+(half*2)*(lane+.5)/3;
+}
+function runnerPolygon(ctx,pts,fill,stroke,lineWidth=2){ctx.beginPath();ctx.moveTo(pts[0][0],pts[0][1]);for(let i=1;i<pts.length;i++)ctx.lineTo(pts[i][0],pts[i][1]);ctx.closePath();ctx.fillStyle=fill;ctx.fill();if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=lineWidth;ctx.stroke();}}
 function runnerDraw(){
  const canvas=$('adventureCanvas');if(!canvas)return;
  const ctx=canvas.getContext('2d');if(!ctx)return;
- const W=960,H=520,ex=state.exploration.activeExpedition,r=runnerState();
- const zone=ex?zoneById(ex.zoneId):null;
+ const {width:W,height:H,dpr,horizonY,roadWidth,unit}=runnerViewport;
+ if(!W||!H)return;
+ ctx.setTransform(dpr,0,0,dpr,0,0);
+ ctx.clearRect(0,0,W,H);
+ const ex=state.exploration.activeExpedition,r=runnerState(),zone=ex?zoneById(ex.zoneId):null;
  const palettes={
   'crystal-garden':['#bcebe0','#e4f7ee','#9acbbd','#8d9b83'],
   'mycelium-forest':['#c9e9d7','#e8f5d9','#7fae91','#6e947a'],
@@ -3854,45 +3948,58 @@ function runnerDraw(){
   'stardust-cave':['#d8d4ef','#f3efff','#9995bb','#77728f']
  };
  const pal=palettes[zone?.id]||['#c8eee5','#eef9ef','#9bcdbf','#839f91'];
- const sky=ctx.createLinearGradient(0,0,0,H);sky.addColorStop(0,pal[0]);sky.addColorStop(.65,pal[1]);sky.addColorStop(1,'#f9f5ed');ctx.fillStyle=sky;ctx.fillRect(0,0,W,H);
- // soft microscopic landscape, drifting particles and distant cell clusters
- for(let i=0;i<17;i++){
-  const x=(i*79+((r?.time||0)*8)%95)%W,y=38+(i*47)%150,rad=8+(i%4)*5;
-  ctx.beginPath();ctx.arc(x,y,rad,0,Math.PI*2);ctx.fillStyle=i%2?'#ffffff42':'#83c5b333';ctx.fill();
+ const cx=W/2,top=horizonY,bottom=H;
+ const topHalf=roadWidth*.135,bottomHalf=roadWidth*.5;
+ const innerTop=topHalf*.90,innerBottom=bottomHalf*.88;
+ const time=r?.time||0;
+ // Sky and far background always cover the complete viewport.
+ const sky=ctx.createLinearGradient(0,0,0,H);sky.addColorStop(0,pal[0]);sky.addColorStop(Math.min(.62,top/H+.28),pal[1]);sky.addColorStop(1,'#f9f5ed');ctx.fillStyle=sky;ctx.fillRect(0,0,W,H);
+ // Distant microscopic atmosphere, scaled to the available screen.
+ for(let i=0;i<25;i++){
+  const drift=(time*8)%Math.max(80,W*.12),x=(i*(W/23)+drift)%W,y=top*.12+(i*37)%(Math.max(40,top*.88)),rad=unit*(5+(i%4)*2.8);
+  ctx.beginPath();ctx.arc(x,y,rad,0,Math.PI*2);ctx.fillStyle=i%2?'#ffffff50':'#83c5b333';ctx.fill();
  }
- // horizon silhouettes
- ctx.fillStyle=pal[2];ctx.globalAlpha=.48;
- for(let i=0;i<15;i++){const x=i*72-24,y=160+(i%4)*9;ctx.beginPath();ctx.arc(x,y,25+(i%3)*9,0,Math.PI*2);ctx.fill();}
- ctx.globalAlpha=1;
- runnerPolygon(ctx,[[390,85],[570,85],[864,520],[96,520]],'#c9c4b5','#fff9');
- // road sides
- runnerPolygon(ctx,[[390,85],[96,520],[0,520],[310,85]],'#8fb5a1');
- runnerPolygon(ctx,[[570,85],[864,520],[960,520],[650,85]],'#8fb5a1');
- runnerPolygon(ctx,[[398,90],[562,90],[835,520],[125,520]],'#766f67');
- // edge rails and lane dividers in perspective
- ctx.lineCap='round';
+ ctx.save();ctx.globalAlpha=.48;ctx.fillStyle=pal[2];
+ for(let i=0;i<Math.ceil(W/55)+2;i++){
+  const x=i*55-(time*5%55),y=top*.91+(i%4)*unit*7,rad=(18+(i%3)*8)*unit;
+  ctx.beginPath();ctx.arc(x,y,rad,0,Math.PI*2);ctx.fill();
+ }
+ ctx.restore();
+ // Ground and broad shoulders fill the sides without stretching the road.
+ ctx.fillStyle=pal[3];ctx.fillRect(0,top,W,H-top);
+ runnerPolygon(ctx,[[cx-topHalf,top],[cx+topHalf,top],[cx+bottomHalf,bottom],[cx-bottomHalf,bottom]],'#c9c4b5','#fff9',Math.max(1,2*unit));
+ runnerPolygon(ctx,[[cx-topHalf,top],[cx-innerTop,top],[cx-innerBottom,bottom],[cx-bottomHalf,bottom]],'#8fb5a1');
+ runnerPolygon(ctx,[[cx+innerTop,top],[cx+topHalf,top],[cx+bottomHalf,bottom],[cx+innerBottom,bottom]],'#8fb5a1');
+ runnerPolygon(ctx,[[cx-innerTop,top+unit*4],[cx+innerTop,top+unit*4],[cx+innerBottom,bottom],[cx-innerBottom,bottom]],'#766f67');
+ // Edge rails and three-lane perspective dividers.
+ ctx.lineCap='round';ctx.strokeStyle='#e9e1d3';ctx.lineWidth=Math.max(1.2,3*unit);ctx.setLineDash([10*unit,13*unit]);
  for(let lane=1;lane<=2;lane++){
-  ctx.beginPath();ctx.moveTo(398+lane*54,90);ctx.lineTo(125+lane*236,520);ctx.strokeStyle='#e9e1d3';ctx.lineWidth=4;ctx.setLineDash([15,16]);ctx.stroke();ctx.setLineDash([]);
+  const f=lane/3;
+  ctx.beginPath();ctx.moveTo(cx-innerTop+(2*innerTop)*f,top+unit*5);ctx.lineTo(cx-innerBottom+(2*innerBottom)*f,bottom);ctx.stroke();
  }
- for(let i=0;i<10;i++){
-  const phase=((i/10+(r?.time||0)*.48)%1),y=100+phase*400,scale=.28+phase*.9,left=390-286*phase,right=570+286*phase;
-  ctx.beginPath();ctx.moveTo(left+4,y);ctx.lineTo(right-4,y);ctx.strokeStyle='#e0d6c7';ctx.lineWidth=2+scale*2;ctx.globalAlpha=.25+phase*.3;ctx.stroke();ctx.globalAlpha=1;
+ ctx.setLineDash([]);
+ // Scrolling crossbars make forward movement readable at every aspect ratio.
+ for(let i=0;i<12;i++){
+  const phase=((i/12+time*.48)%1),y=top+unit*8+phase*(H-top-unit*8),half=innerTop+(innerBottom-innerTop)*phase;
+  ctx.beginPath();ctx.moveTo(cx-half+unit*3,y);ctx.lineTo(cx+half-unit*3,y);ctx.strokeStyle='#e0d6c7';ctx.lineWidth=(1.2+phase*2.4)*unit;ctx.globalAlpha=.22+phase*.32;ctx.stroke();ctx.globalAlpha=1;
  }
- // coins and obstacles
+ // Roadside crystal silhouettes and small glints.
+ for(let i=0;i<8;i++){
+  const side=i%2?-1:1,yy=top+(i/8)*(H-top),xx=cx+side*(bottomHalf+unit*(12+(i%3)*8))*((yy-top)/(H-top)*.65+.35),sz=unit*(7+(i%3)*4);
+  ctx.save();ctx.translate(xx,yy);ctx.globalAlpha=.3;ctx.fillStyle=i%2?'#ffffff':'#a8d9cc';ctx.beginPath();ctx.moveTo(0,-sz);ctx.lineTo(sz*.55,0);ctx.lineTo(0,sz);ctx.lineTo(-sz*.55,0);ctx.closePath();ctx.fill();ctx.restore();
+ }
+ // Coins, energy and obstacles are projected along the same adaptive road.
  if(r){
   for(const o of r.objects){
-   const y=112+o.z*352,scale=.34+o.z*.92,x=runnerLaneX(o.lane,y);
+   const z=Math.max(0,Math.min(1.15,o.z)),y=top+(H-top)*z*.96,scale=(.28+z*.95)*unit,x=runnerLaneX(o.lane,y);
    if(o.type==='coin'||o.type==='energy'||o.type==='enzyme'){
     ctx.save();ctx.translate(x,y);ctx.scale(scale,scale);
     if(o.type==='enzyme'){
-     // A visible glass enzyme capsule that can be collected for a short shield.
-     ctx.shadowColor='#86d9ff';ctx.shadowBlur=20;
-     ctx.beginPath();ctx.arc(0,0,22,0,Math.PI*2);ctx.fillStyle='#d9f5ff';ctx.fill();ctx.lineWidth=4;ctx.strokeStyle='#63b9d9';ctx.stroke();
-     ctx.shadowBlur=0;ctx.rotate(-.62);ctx.fillStyle='#83d9c5';ctx.beginPath();ctx.roundRect(-7,-19,14,38,7);ctx.fill();ctx.fillStyle='#f5ffff';ctx.fillRect(-5,-15,10,12);ctx.fillStyle='#4da7c8';ctx.fillRect(-5,2,10,13);
-     ctx.fillStyle='#3f8298';ctx.font='bold 9px system-ui';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText('E',0,0);
+     const pulse=1+Math.sin(time*7+(o.seed||0))*0.08;ctx.scale(pulse,pulse);
+     ctx.shadowColor='#86d9ff';ctx.shadowBlur=20;ctx.beginPath();ctx.arc(0,0,22,0,Math.PI*2);ctx.fillStyle='#d9f5ff';ctx.fill();ctx.lineWidth=4;ctx.strokeStyle='#63b9d9';ctx.stroke();ctx.shadowBlur=0;
+     ctx.rotate(-.62);ctx.fillStyle='#83d9c5';ctx.beginPath();ctx.roundRect(-7,-19,14,38,7);ctx.fill();ctx.fillStyle='#f5ffff';ctx.fillRect(-5,-15,10,12);ctx.fillStyle='#4da7c8';ctx.fillRect(-5,2,10,13);ctx.fillStyle='#3f8298';ctx.font='bold 9px system-ui';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText('E',0,0);
     }else{
-     ctx.beginPath();ctx.arc(0,0,18,0,Math.PI*2);ctx.fillStyle=o.type==='coin'?'#ffd66e':'#8ee9d0';ctx.fill();ctx.lineWidth=4;ctx.strokeStyle=o.type==='coin'?'#f2ad3f':'#4bb99e';ctx.stroke();
-     ctx.fillStyle=o.type==='coin'?'#9b6818':'#227c70';ctx.font='bold 19px system-ui';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(o.type==='coin'?'★':'⚡',0,1);
+     ctx.shadowColor=o.type==='coin'?'#f8c75d':'#73d9c4';ctx.shadowBlur=12;ctx.beginPath();ctx.arc(0,0,18,0,Math.PI*2);ctx.fillStyle=o.type==='coin'?'#ffd66e':'#8ee9d0';ctx.fill();ctx.shadowBlur=0;ctx.lineWidth=4;ctx.strokeStyle=o.type==='coin'?'#f2ad3f':'#4bb99e';ctx.stroke();ctx.fillStyle=o.type==='coin'?'#9b6818':'#227c70';ctx.font='bold 19px system-ui';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(o.type==='coin'?'★':'⚡',0,1);
     }
     ctx.restore();
    }else{
@@ -3904,8 +4011,7 @@ function runnerDraw(){
     }else if(o.type==='barrier'){
      ctx.fillStyle='#f5a2ad';ctx.beginPath();ctx.roundRect(-39,-24,78,48,11);ctx.fill();ctx.strokeStyle='#d47e91';ctx.lineWidth=4;ctx.stroke();ctx.fillStyle='#fff';ctx.font='bold 24px system-ui';ctx.textAlign='center';ctx.fillText('!',0,9);
     }else{
-     // giant friendly-but-dangerous bacterium
-     ctx.beginPath();ctx.ellipse(0,0,34,27,Math.sin((r.time||0)*5+o.seed)*.12,0,Math.PI*2);ctx.fillStyle='#ed9fb7';ctx.fill();ctx.strokeStyle='#bf718e';ctx.lineWidth=4;ctx.stroke();
+     ctx.beginPath();ctx.ellipse(0,0,34,27,Math.sin(time*5+(o.seed||0))*.12,0,Math.PI*2);ctx.fillStyle='#ed9fb7';ctx.fill();ctx.strokeStyle='#bf718e';ctx.lineWidth=4;ctx.stroke();
      for(let k=0;k<8;k++){const a=k*Math.PI/4;ctx.beginPath();ctx.moveTo(Math.cos(a)*29,Math.sin(a)*23);ctx.lineTo(Math.cos(a)*43,Math.sin(a)*37);ctx.strokeStyle='#bf718e';ctx.lineWidth=4;ctx.stroke();}
      ctx.fillStyle='#663d62';ctx.beginPath();ctx.arc(-10,-4,3.8,0,7);ctx.arc(10,-4,3.8,0,7);ctx.fill();ctx.beginPath();ctx.arc(0,6,8,.2,Math.PI-.2);ctx.strokeStyle='#944b70';ctx.lineWidth=2.5;ctx.stroke();
     }
@@ -3913,26 +4019,23 @@ function runnerDraw(){
    }
   }
  }
- // running yeast hero
- const lane=r?.lane??1,yBase=440,x=runnerLaneX(lane,yBase),time=r?.time||0;
- const jumpRemain=r?Math.max(0,r.jumpUntil-r.time):0,slideRemain=r?Math.max(0,r.slideUntil-r.time):0;
- const jumpH=jumpRemain>0?Math.sin((1-jumpRemain/.78)*Math.PI)*105:0;
- ctx.save();ctx.translate(x,yBase-jumpH);
- ctx.beginPath();ctx.ellipse(0,26+jumpH*.18,30,9,0,0,Math.PI*2);ctx.fillStyle='#35405233';ctx.fill();
+ // Player character scales from the shortest viewport edge and stays near the bottom.
+ const lane=r?.lane??1,yBase=H*.835,x=runnerLaneX(lane,yBase),jumpRemain=r?Math.max(0,r.jumpUntil-r.time):0,slideRemain=r?Math.max(0,r.slideUntil-r.time):0;
+ const jumpH=jumpRemain>0?Math.sin((1-jumpRemain/.78)*Math.PI)*H*.13:0;
+ ctx.save();ctx.translate(x,yBase-jumpH);ctx.scale(unit,unit);
+ const runBob=Math.sin(time*13)*3;
+ ctx.beginPath();ctx.ellipse(0,27+jumpH*.18/unit,30,9,0,0,Math.PI*2);ctx.fillStyle='#35405233';ctx.fill();
  if(slideRemain>0){ctx.rotate(-.12);ctx.beginPath();ctx.ellipse(0,6,37,21,0,0,Math.PI*2);}
  else{ctx.beginPath();ctx.moveTo(-26,15);ctx.bezierCurveTo(-39,-5,-27,-43,-7,-48);ctx.bezierCurveTo(19,-58,37,-30,28,-7);ctx.bezierCurveTo(26,15,11,25,-5,24);ctx.bezierCurveTo(-18,24,-24,21,-26,15);}
  ctx.fillStyle='#d8fff0';ctx.fill();ctx.lineWidth=5;ctx.strokeStyle='#66bea8';ctx.stroke();
- // tiny backpack and running legs
  ctx.fillStyle='#9b91cf';ctx.beginPath();ctx.roundRect(17,-13,13,22,5);ctx.fill();
- ctx.strokeStyle='#567e8a';ctx.lineWidth=6;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(-7,17);ctx.lineTo(-15,31+Math.sin(time*13)*5);ctx.moveTo(8,17);ctx.lineTo(16,29-Math.sin(time*13)*5);ctx.stroke();
- ctx.fillStyle='#4b657b';ctx.beginPath();ctx.ellipse(-17,33+Math.sin(time*13)*5,10,5,-.2,0,7);ctx.ellipse(17,31-Math.sin(time*13)*5,10,5,.2,0,7);ctx.fill();
- ctx.fillStyle='#344b60';ctx.beginPath();ctx.arc(-9,-19,3.6,0,7);ctx.arc(10,-19,3.6,0,7);ctx.fill();
- ctx.strokeStyle='#5a897f';ctx.lineWidth=2.5;ctx.beginPath();ctx.arc(0,-12,7,.15,Math.PI-.15);ctx.stroke();
- if(r&&r.shieldUntil>r.time){ctx.beginPath();ctx.ellipse(0,-8,48,59,0,0,Math.PI*2);ctx.strokeStyle='#83d9c6';ctx.lineWidth=5;ctx.globalAlpha=.7;ctx.stroke();ctx.globalAlpha=1;}
+ ctx.strokeStyle='#567e8a';ctx.lineWidth=6;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(-7,17);ctx.lineTo(-15,31+runBob);ctx.moveTo(8,17);ctx.lineTo(16,29-runBob);ctx.stroke();
+ ctx.fillStyle='#4b657b';ctx.beginPath();ctx.ellipse(-17,33+runBob,10,5,-.2,0,7);ctx.ellipse(17,31-runBob,10,5,.2,0,7);ctx.fill();
+ ctx.fillStyle='#344b60';ctx.beginPath();ctx.arc(-9,-19,3.6,0,7);ctx.arc(10,-19,3.6,0,7);ctx.fill();ctx.strokeStyle='#5a897f';ctx.lineWidth=2.5;ctx.beginPath();ctx.arc(0,-12,7,.15,Math.PI-.15);ctx.stroke();
+ if(r&&r.shieldUntil>r.time){const pulse=1+Math.sin(time*9)*.045;ctx.scale(pulse,pulse);ctx.beginPath();ctx.ellipse(0,-8,48,59,0,0,Math.PI*2);ctx.fillStyle='#a8eddf24';ctx.fill();ctx.strokeStyle='#83d9c6';ctx.lineWidth=5;ctx.globalAlpha=.85;ctx.stroke();ctx.globalAlpha=1;}
  ctx.restore();
- // mini instruction at bottom
- ctx.fillStyle='#ffffffb5';ctx.beginPath();ctx.roundRect(18,474,924,30,12);ctx.fill();ctx.fillStyle='#60756f';ctx.font='bold 13px system-ui';ctx.textAlign='center';ctx.fillText('NÉ CHƯỚNG NGẠI  •  THU THẬP NĂNG LƯỢNG  •  ĐỪNG ĐỂ VI KHUẨN CHẠM VÀO BÉ',480,494);
 }
+
 function runnerSpawn(r){
  // Difficulty rises with journey progress. Each obstacle wave always leaves
  // at least one clear lane; the clear lane is either the current or adjacent lane.
@@ -4082,6 +4185,9 @@ function runnerHUD(){
  $('adventureEnergy').textContent=`${Math.round(state.energy)}/100`;$('adventureEnergyBar').style.width=Math.max(0,state.energy)+'%';
 }
 function runnerBind(){
+ runnerResizeCanvas();
+ window.addEventListener('resize',runnerResizeCanvas,{passive:true});
+ window.addEventListener('orientationchange',()=>setTimeout(runnerResizeCanvas,120),{passive:true});
  const buttonMap={runnerJump:'jump',runnerSlide:'slide'};
  Object.entries(buttonMap).forEach(([id,action])=>{const b=$(id);if(b)b.addEventListener('pointerdown',e=>{e.preventDefault();runnerMove(action)});});
  document.addEventListener('keydown',e=>{
@@ -4103,7 +4209,7 @@ function startExpedition(){
  const zone=zoneById(ex.selectedZone),seconds=Math.max(30,Number($('expeditionDuration').value)||60),totalEncounters=({30:2,60:3,180:5,300:7})[seconds]||3,now=Date.now();
  const reward=zone.rewards[Math.floor(Math.random()*zone.rewards.length)];
  ex.activeExpedition={id:'runner-'+now+'-'+Math.floor(Math.random()*10000),mode:'adventure',zoneId:zone.id,zoneName:zone.name,startAt:now,endAt:now+seconds*1000,duration:seconds*1000,reward:{...reward},weatherId:state.ecosystem.weatherId,claimed:false,totalEncounters,currentIndex:0,successes:0,fails:0,encounter:null,lastOutcome:null,runner:{lane:1,time:0,distance:0,coins:0,hits:0,hitLimit:3,failed:false,gameOver:false,passed:0,objects:[],spawnIn:1.25,jumpUntil:0,slideUntil:0,shieldUntil:0,quizIndex:0,quizHoldAt:0,quizWarning:null,lastSave:0,score:0}};
- touchActivity('explore');faceExpression('excited',`Mình cùng chạy khám phá ${zone.name} nhé!`,'🏃 Bắt đầu phiêu lưu',1900);$('dish').classList.add('on-expedition');playPop(740,.15);safeSave();renderExploration();updateExpeditionClock();runnerStartLoop();if(window.matchMedia('(max-width: 760px)').matches||('ontouchstart' in window&&window.innerWidth<900))setRunnerFullscreen(true);
+ touchActivity('explore');faceExpression('excited',`Mình cùng chạy khám phá ${zone.name} nhé!`,'🏃 Bắt đầu phiêu lưu',1900);$('dish').classList.add('on-expedition');playPop(740,.15);safeSave();renderExploration();updateExpeditionClock();runnerStartLoop();setRunnerFullscreen(true);
 }
 function renderAdventure(){
  const panel=$('adventurePanel'),ex=state.exploration.activeExpedition,active=!!(ex&&ex.mode==='adventure');panel.hidden=!active;
@@ -4115,7 +4221,7 @@ function renderAdventure(){
  $('adventureHealth').textContent=`${Math.round(state.health)}/100`;$('adventureHealthBar').style.width=Math.max(0,state.health)+'%';
  $('adventureEnergy').textContent=`${Math.round(state.energy)}/100`;$('adventureEnergyBar').style.width=Math.max(0,state.energy)+'%';
  $('adventureFeedback').className='adventure-feedback';$('adventureFeedback').textContent='';$('adventureContinueBtn').hidden=true;$('adventureRetreatBtn').hidden=false;
- runnerHUD();runnerDraw();runnerStartLoop();if(state.exploration.activeExpedition&&window.matchMedia('(max-width: 760px)').matches)setRunnerFullscreen(true);
+ runnerHUD();runnerResizeCanvas();runnerDraw();runnerStartLoop();if(state.exploration.activeExpedition&&!$('runnerGame').classList.contains('is-fullscreen'))setRunnerFullscreen(true);
 }
 function updateExpeditionClock(){
  const ex=state.exploration?.activeExpedition,active=!!ex;$('dish').classList.toggle('on-expedition',active);
@@ -4170,7 +4276,7 @@ function setRunnerFullscreen(enabled){
   const intro=$('runnerIntro');if(intro){intro.classList.remove('fade');setTimeout(()=>intro.classList.add('fade'),1450);}
   if(screen.orientation?.lock){screen.orientation.lock('portrait').catch(()=>{});}
  }else if(screen.orientation?.unlock){try{screen.orientation.unlock();}catch(e){}}
- requestAnimationFrame(()=>{runnerDraw();runnerHUD();});
+ requestAnimationFrame(()=>{runnerResizeCanvas();runnerDraw();runnerHUD();});
 }
 
 function runnerKeyboardFocus(){const c=$('adventureCanvas');if(c)c.focus();}
